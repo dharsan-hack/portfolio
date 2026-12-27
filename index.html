@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dharsan A | IT &amp; Cybersecurity Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #111827;
+      --surface-hover: #1a2235;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #34d399;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 88px 0 64px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 32px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0f19;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: #374151;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 32px;
+      font-size: 0.98rem;
+    }
+
+    /* Grids & Cards */
+    .grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: #374151;
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #1f2937;
+      color: #d1d5db;
+    }
+
+    /* Education Highlight */
+    .edu-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .stat span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .contact-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-value {
+      font-weight: 600;
+      font-size: 0.95rem;
+      word-break: break-word;
+    }
+
+    .copy-feedback {
+      font-size: 0.8rem;
+      color: var(--green);
+      margin-left: 8px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .copy-feedback.show {
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 56px 0 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">Dharsan<span>.</span></a>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#projects">Projects &amp; Labs</a>
+          <a href="#skills">Skills &amp; Certs</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero" style="border-top: none;">
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        Open to Web Development &amp; Cybersecurity Internships
+      </div>
+      <h1>Hi, I'm <span>Dharsan A</span>.<br />Building &amp; Securing Modern Systems.</h1>
+      <p>
+        3rd-year B.Tech Information Technology student (2024–2028) at University College of Engineering Nagercoil.
+        I focus on hands-on Python scripting, network traffic analysis, and full-stack web fundamentals—preferring to understand every line of code from scratch.
+      </p>
+      <div class="cta-group">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="https://www.linkedin.com/in/dharsan-" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn Profile</a>
+        <button class="btn btn-secondary" onclick="copyEmail()">Copy Email</button>
+        <span id="copyMsg" class="copy-feedback">Copied!</span>
+      </div>
+    </section>
+
+    <!-- About & Education -->
+    <section id="about">
+      <h2 class="section-title">About &amp; Education</h2>
+      <p class="section-subtitle">Academic background and core engineering focus.</p>
+      <div class="card">
+        <h3>B.Tech in Information Technology</h3>
+        <p>University College of Engineering Nagercoil &bull; Anna University (2021 Regulation)</p>
+        <div class="edu-stats">
+          <div class="stat">
+            <strong>3rd Year</strong>
+            <span>2024 – 2028 Batch</span>
+          </div>
+          <div class="stat">
+            <strong>7.2 CGPA</strong>
+            <span>Current Standing</span>
+          </div>
+          <div class="stat">
+            <strong>Trichy / Thuraiyur</strong>
+            <span>Hometown (TN)</span>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag">Full-Stack Web Development</span>
+          <span class="tag">Network Security</span>
+          <span class="tag">Distributed Computing</span>
+          <span class="tag">Cloud Computing</span>
+          <span class="tag">UI / UX Design</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects & Hands-on Labs -->
+    <section id="projects">
+      <h2 class="section-title">Projects &amp; Hands-On Labs</h2>
+      <p class="section-subtitle">Practical tools and lab work built to understand systems from the ground up.</p>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>File Integrity Monitor</h3>
+          <p>
+            A Python script that continuously monitors a local directory using SHA-256 cryptographic hashing to detect unauthorized file additions, modifications, or deletions in real time.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">hashlib (SHA-256)</span>
+            <span class="tag">os &amp; time</span>
+            <span class="tag">Cybersecurity</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>HTTP/HTTPS Traffic Interception Lab</h3>
+          <p>
+            Configured local proxy testing with <strong>mitmproxy (mitmweb 12.3.2)</strong> on Windows 11 and Firefox, including CA certificate setup and SSL/TLS request inspection for Network Security coursework.
+          </p>
+          <div class="tags">
+            <span class="tag">mitmproxy</span>
+            <span class="tag">SSL/TLS</span>
+            <span class="tag">Firefox Proxy</span>
+            <span class="tag">Windows 11</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Cloud Database Deployment</h3>
+          <p>
+            Provisioned and managed an <strong>M0 cloud cluster on MongoDB Atlas</strong> to support backend development, database connectivity testing, and future full-stack project deployments.
+          </p>
+          <div class="tags">
+            <span class="tag">MongoDB Atlas</span>
+            <span class="tag">Cloud Database</span>
+            <span class="tag">Web Dev</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills & Certifications -->
+    <section id="skills">
+      <h2 class="section-title">Skills &amp; Certifications</h2>
+      <p class="section-subtitle">Core technical areas and verified credentials.</p>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Technical Skills</h3>
+          <p>Focused on strong fundamentals and practical debugging.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Java</span>
+            <span class="tag">HTML / CSS / JS</span>
+            <span class="tag">MongoDB Atlas</span>
+            <span class="tag">mitmproxy</span>
+            <span class="tag">Network Security</span>
+            <span class="tag">SHA-256 Hashing</span>
+            <span class="tag">Windows 11</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Certifications</h3>
+          <p>Completed coursework and proctored certification exams.</p>
+          <div class="tags">
+            <span class="tag">NPTEL: Ethical Hacking</span>
+            <span class="tag">NPTEL: The Joy of Computing using Python</span>
+            <span class="tag">NPTEL: Programming in Java</span>
+            <span class="tag">Cisco Certified Coursework</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-subtitle">Available for IT, web development, or cybersecurity internships around Thuraiyur, Trichy, or remote.</p>
+      <div class="contact-grid">
+        <a href="mailto:dharsanazhagesan1974@gmail.com" class="contact-card">
+          <div class="contact-label">Email</div>
+          <div class="contact-value">dharsanazhagesan1974@gmail.com</div>
+        </a>
+        <a href="tel:+918825560442" class="contact-card">
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">+91 88255 60442</div>
+        </a>
+        <a href="https://www.linkedin.com/in/dharsan-" target="_blank" rel="noopener" class="contact-card">
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value">linkedin.com/in/dharsan-</div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; <span id="year"></span> Dharsan A &bull; Built with clean HTML, CSS &amp; JS.
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function copyEmail() {
+      const email = "dharsanazhagesan1974@gmail.com";
+      navigator.clipboard.writeText(email).then(() => {
+        const msg = document.getElementById("copyMsg");
+        msg.classList.add("show");
+        setTimeout(() => msg.classList.remove("show"), 2000);
+      });
+    }
+  </script>
+</body>
+</html>
